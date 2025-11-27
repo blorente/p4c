@@ -174,7 +174,7 @@ filegroup(
         "//backends/p4tools:ir_extension",
         # p4c extensions may set this target to a `filegroup` containing
         # additional .def files.
-        "@com_github_p4lang_p4c_extension//:ir_extension",
+        # "@com_github_p4lang_p4c_extension//:ir_extension",
     ],
 )
 
@@ -252,6 +252,7 @@ cc_library(
         "@com_google_absl//absl/strings:str_format",
         "@com_google_absl//absl/time",
         "@com_google_protobuf//:protobuf",
+        "@@rules_distroless++apt+bookworm//libfl-dev:libfl"
     ],
 )
 

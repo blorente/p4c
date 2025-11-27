@@ -27,3 +27,19 @@ bazel_dep(name = "re2", version = "2025-08-12", repo_name = "com_googlesource_co
 bazel_dep(name = "gutil", version = "20250502.0", repo_name = "com_google_gutil")
 bazel_dep(name = "abseil-cpp", version = "20210324.2", repo_name = "com_google_absl")
 bazel_dep(name = "p4runtime", repo_name = "com_github_p4lang_p4runtime")
+bazel_dep(name = "googletest", version = "1.11.0", repo_name = "com_google_googletest")
+
+
+
+bazel_dep(name = "rules_boost", version = "0.0.0")
+archive_override(
+    module_name = "rules_boost",
+    urls = ["https://github.com/nelhage/rules_boost/archive/a0643ef5ea1f939da59c42a6a5f21d1c0ffcff4f.zip"],
+    strip_prefix = "rules_boost-a0643ef5ea1f939da59c42a6a5f21d1c0ffcff4f",
+    sha256 = ""
+)
+boost = use_extension("@rules_boost//:boost/repositories.bzl", "non_module_dependencies")
+use_repo(
+    boost,
+    "boost",
+)
