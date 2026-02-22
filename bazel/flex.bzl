@@ -13,6 +13,7 @@ def genlex(name, src, out, prefix, includes = [], visibility = None):
       prefix: Passed to flex as the -P option.
       visibility: visibility of this rule to other packages.
     """
+    # TODO(bazel-ready): Get flex from a hermetic source
     cmd = "flex -o $(location %s) -P %s $(location %s)" % (out, prefix, src)
     native.genrule(
         name = name,

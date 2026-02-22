@@ -23,6 +23,7 @@ def _genyacc_impl(ctx):
 
     ctx.actions.run_shell(
         use_default_shell_env = True,
+        # TODO(bazel-ready): Get bison from a hermetic source
         command = "bison " + " ".join(args),
         inputs = ctx.files.src,
         outputs = outputs,
